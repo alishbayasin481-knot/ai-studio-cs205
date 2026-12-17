@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Studio | Learn, Explore & Experiment</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#18233d;--text:#edf2ff;--muted:#aab6d2;--accent:#8b9cff;--cyan:#54d6d0;--line:#293653;--good:#72dda8;--warn:#ffd27a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#1a2850 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.6 Arial, sans-serif}
+header{position:sticky;top:0;z-index:10;background:#0b1020eF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;font-size:20px;letter-spacing:.4px}.brand span{color:var(--cyan)}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:13px}nav a:hover{color:white}
+main{max-width:1180px;margin:auto;padding:34px 22px 70px}.hero{padding:55px 0 45px;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}.eyebrow{color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.08;margin:14px 0}.hero p{color:var(--muted);max-width:650px;font-size:17px}.hero-card{background:linear-gradient(145deg,#1a2b50,#121a30);border:1px solid #34456b;border-radius:22px;padding:26px;box-shadow:0 20px 60px #0005}.orb{width:160px;height:160px;border-radius:50%;margin:5px auto 20px;background:radial-gradient(circle at 35% 30%,#c3d1ff,#8294ff 28%,#4c55a5 60%,#202a58);box-shadow:0 0 55px #7f91ff77;display:grid;place-items:center;font-size:55px}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#0c1428;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--cyan)}.stat small{color:var(--muted)}
+.btn{border:0;border-radius:10px;background:linear-gradient(100deg,var(--accent),#6578df);color:#081025;font-weight:800;padding:11px 16px;cursor:pointer}.btn.secondary{background:#243252;color:var(--text);border:1px solid #3a4b70}.btn:hover{filter:brightness(1.12)}.section{margin-top:35px}.section-head{margin-bottom:18px}.section-head h2{font-size:28px;margin:0 0 5px}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:19px}.card h3{margin:5px 0 8px}.card p{color:var(--muted);margin:0}.icon{font-size:25px}.tag{display:inline-block;color:var(--cyan);font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:16px}.lab h3{margin:0 0 8px}.muted{color:var(--muted)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}input,select{background:#0b1429;border:1px solid #3a4a6c;color:var(--text);padding:11px;border-radius:9px;min-width:150px}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}.result{background:#0a1326;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;min-height:48px;white-space:pre-wrap}.steps{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.step{padding:7px 11px;border-radius:8px;background:#26385e;border:1px solid #52699b}.step.active{background:#275c62;border-color:var(--cyan);color:white}
+.graph{display:grid;grid-template-columns:repeat(4,minmax(45px,1fr));gap:8px;max-width:450px;margin:16px 0}.node{padding:12px 4px;text-align:center;background:#1c2b4b;border:1px solid #42577f;border-radius:10px;font-weight:bold}.node.visited{background:#245b60;border-color:var(--cyan)}.node.path{background:#5b4c85;border-color:#b8a6ff}
+pre{overflow:auto;background:#091225;padding:14px;border-radius:10px;color:#cbd7ff;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var(--muted)}.note{border-left:3px solid var(--cyan);padding:10px 14px;background:#10243a;color:var(--muted);border-radius:0 9px 9px 0}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:30px}.grid{grid-template-columns:1fr 1fr}nav{gap:10px}.nav{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.statrow{grid-template-columns:1fr 1fr 1fr}main{padding-left:15px;padding-right:15px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">AI<span>STUDIO</span></div><nav>
+<a href="#overview">Overview</a><a href="#concepts">AI Concepts</a><a href="#inference">Inference Lab</a><a href="#search">Search Lab</a><a href="#evaluation">Evaluation</a><a href="#documentation">Documentation</a>
+</nav></div></header>
+<main>
+<section class="hero" id="overview">
+<div><div class="eyebrow">CS 205 · Artificial Intelligence · Semester III</div>
+<h1>Explore the logic<br>behind <span style="color:var(--cyan)">intelligence.</span></h1>
+<p>An interactive learning studio that demonstrates how an AI system represents knowledge, applies rules, searches through possibilities and evaluates its results.</p>
+<div class="row"><a href="#inference"><button class="btn">Try the AI labs →</button></a><a href="#concepts"><button class="btn secondary">Explore concepts</button></a></div>
+</div>
+<div class="hero-card"><div class="orb">✦</div><div class="statrow"><div class="stat"><b>2</b><small>Working labs</small></div><div class="stat"><b>3</b><small>Search methods</small></div><div class="stat"><b>100%</b><small>Interactive</small></div></div></div>
+</section>
+<section class="section" id="concepts"><div class="section-head"><div class="eyebrow">01 · Foundations</div><h2>Core AI concepts</h2><p>Artificial Intelligence enables machines to perform tasks that normally require human-like reasoning.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">🧠</div><h3>Knowledge Representation</h3><p>Stores facts and relationships in a structured form so a system can use them to reason about a problem.</p></div>
+<div class="card"><div class="icon">⚙️</div><h3>Inference & Reasoning</h3><p>Uses known facts and logical rules to derive new conclusions. This website demonstrates forward chaining.</p></div>
+<div class="card"><div class="icon">🔎</div><h3>Search Algorithms</h3><p>Explores possible states to find a route or solution. BFS, DFS and A* use different strategies.</p></div>
+<div class="card"><div class="icon">📐</div><h3>Mathematical Foundations</h3><p>Logic, sets, graphs, probability and cost functions provide a formal basis for intelligent systems.</p></div>
+<div class="card"><div class="icon">📊</div><h3>Optimization</h3><p>Finds a good or best solution while minimizing a cost such as distance, time or computational effort.</p></div>
+<div class="card"><div class="icon">🌍</div><h3>Real-world AI</h3><p>These techniques support route planning, diagnosis support, recommendation systems and robotics.</p></div>
+</div></section>
+<section class="section" id="inference"><div class="section-head"><div class="eyebrow">02 · Interactive laboratory</div><h2>Rule-based inference engine</h2><p>Select facts and let the system apply logical rules to infer a conclusion.</p></div>
+<div class="lab">
+<h3>Demo: Smart room assistant</h3><p class="muted">Knowledge base rules: IF temperature is high AND room is occupied, THEN turn on cooling. IF room is unoccupied, THEN use energy-saving mode.</p>
+<div class="row"><label><input type="checkbox" id="hot" checked> Temperature is high</label><label><input type="checkbox" id="occupied" checked> Room is occupied</label></div>
+<button class="btn" onclick="runInference()">Run inference</button>
+<div class="result" id="inferenceResult" aria-live="polite">Choose facts and click “Run inference”.</div>
+<div class="note" style="margin-top:12px">How it works: the engine checks each IF condition against the selected facts. When every condition in a rule is true, it adds that rule's THEN conclusion.</div>
+</div></section>
+<section class="section" id="search"><div class="section-head"><div class="eyebrow">03 · Search & planning</div><h2>Search algorithm visualizer</h2><p>Find a route through a small graph. Choose an algorithm and compare its exploration order.</p></div>
+<div class="lab">
+<div class="row"><div><label for="algorithm">Algorithm</label><select id="algorithm"><option value="BFS">Breadth-First Search (BFS)</option><option value="DFS">Depth-First Search (DFS)</option><option value="ASTAR">A* Search</option></select></div><div><label for="start">Start node</label><select id="start"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div><div><label for="goal">Goal node</label><select id="goal"><option>G</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div><button class="btn" style="margin-top:28px" onclick="runSearch()">Run search</button></div>
+<div class="graph" id="graph"><div class="node" id="nA">A</div><div class="node" id="nB">B</div><div class="node" id="nC">C</div><div class="node" id="nD">D</div><div class="node" id="nE">E</div><div class="node" id="nF">F</div><div class="node" id="nG">G</div></div>
+<div class="result" id="searchResult">The graph uses these connections: A–B, A–C, B–D, B–E, C–F, D–G, E–G and F–G.</div>
+<div class="steps" id="steps"></div>
+<div class="note" style="margin-top:12px"><b>Algorithm idea:</b> BFS explores level by level using a queue. DFS explores one branch deeply using a stack/recursion. A* selects the node with the lowest estimated total cost, f(n) = g(n) + h(n).</div>
+</div></section>
+<section class="section" id="evaluation"><div class="section-head"><div class="eyebrow">04 · Experimentation</div><h2>Performance evaluation</h2><p>Compare the methods using the same start and goal. These are measured from the demo graph at run time.</p></div>
+<div class="lab"><button class="btn secondary" onclick="compareSearch()">Compare all algorithms</button><div id="comparison" class="result">Run the comparison to see explored nodes, route and path length.</div>
+<table><thead><tr><th>Method</th><th>Strategy</th><th>Typical strength</th><th>Limitation</th></tr></thead><tbody>
+<tr><td>BFS</td><td>Queue / breadth-first</td><td>Finds shortest path in an unweighted graph</td><td>Can use more memory</td></tr>
+<tr><td>DFS</td><td>Stack / depth-first</td><td>Simple and memory efficient</td><td>May not find shortest path</td></tr>
+<tr><td>A*</td><td>Cost + heuristic</td><td>Efficient with a useful heuristic</td><td>Quality depends on heuristic</td></tr>
+</tbody></table></div></section>
+<section class="section" id="documentation"><div class="section-head"><div class="eyebrow">05 · Project documentation</div><h2>How this website works</h2></div>
+<div class="grid">
+<div class="card"><h3>Objective</h3><p>To demonstrate foundational AI ideas through working browser-based experiments that learners can control and inspect.</p></div>
+<div class="card"><h3>Implementation</h3><p>HTML structures the page, CSS provides the interface, and JavaScript implements the inference rules and graph search algorithms locally in the browser.</p></div>
+<div class="card"><h3>Scope & limitation</h3><p>This is an educational prototype. The rule engine uses a small fixed knowledge base and the search graph is predefined. It is not a trained machine-learning model.</p></div>
+</div>
+<div class="lab"><h3>Viva preparation</h3>
+<p><b>Q: What is an inference engine?</b><br><span class="muted">A:</span> A component that applies logical rules to known facts to derive conclusions.</p>
+<p><b>Q: What is forward chaining?</b><br><span class="muted">A:</span> A data-driven reasoning method that starts with facts and repeatedly applies rules to infer new facts.</p>
+<p><b>Q: Which algorithm guarantees a shortest path in an unweighted graph?</b><br><span class="muted">A:</span> BFS, provided all edges have equal cost.</p>
+<p><b>Q: What does the heuristic do in A*?</b><br><span class="muted">A:</span> It estimates the remaining cost from a node to the goal and helps guide the search.</p>
+<p><b>Q: Is this website a neural network?</b><br><span class="muted">A:</span> No. It demonstrates symbolic AI through rule-based reasoning and classical search algorithms.</p>
+</div>
+</section>
+</main>
+<footer>AI Studio · CS 205 Artificial Intelligence · Educational project prototype</footer>
+<script>
+function runInference(){
+ const hot=document.getElementById('hot').checked, occupied=document.getElementById('occupied').checked;
+ let facts=[];if(hot)facts.push('temperature_high');if(occupied)facts.push('room_occupied');
+ let fired=[], conclusions=[];
+ if(hot&&occupied){fired.push('Rule 1: temperature_high AND room_occupied → cooling_on');conclusions.push('Turn on cooling.');}
+ if(!occupied){fired.push('Rule 2: NOT room_occupied → energy_saving_mode');conclusions.push('Activate energy-saving mode.');}
+ if(hot&&!occupied){fired.push('Rule 3: temperature_high AND NOT room_occupied → monitor_temperature');conclusions.push('Monitor temperature without cooling an empty room.');}
+ if(!fired.length) conclusions.push('No rule fired. Keep the system in normal mode.');
+ document.getElementById('inferenceResult').textContent='Initial facts: '+(facts.join(', ')||'none')+'\n\nRules fired:\n'+(fired.join('\n')||'None')+'\n\nConclusion:\n'+conclusions.join('\n');
+}
+const graph={A:['B','C'],B:['A','D','E'],C:['A','F'],D:['B','G'],E:['B','G'],F:['C','G'],G:['D','E','F']};
+const weights={A:{B:1,C:1},B:{A:1,D:1,E:1},C:{A:1,F:1},D:{B:1,G:1},E:{B:1,G:1},F:{C:1,G:1},G:{D:1,E:1,F:1}};
+const heuristic={A:2,B:1,C:1,D:1,E:1,F:1,G:0};
+function search(type,start,goal){
+ let frontier=[{node:start,path:[start],cost:0}],visited=[],found=null;
+ while(frontier.length){
+  if(type==='ASTAR') frontier.sort((a,b)=>(a.cost+heuristic[a.node])-(b.cost+heuristic[b.node]));
+  let cur=frontier.shift();if(visited.includes(cur.node))continue;visited.push(cur.node);
+  if(cur.node===goal){found=cur;break;}
+  let next=[...graph[cur.node]];
+  if(type==='DFS')next.reverse();
+  for(let n of next){if(!visited.includes(n))frontier.push({node:n,path:[...cur.path,n],cost:cur.cost+weights[cur.node][n]});}
+ }
+ return {visited,path:found?found.path:[],cost:found?found.cost:null};
+}
+function showResult(type,start,goal,r){
+ document.querySelectorAll('.node').forEach(n=>n.classList.remove('visited','path'));
+ r.visited.forEach(n=>document.getElementById('n'+n).classList.add('visited'));
+ r.path.forEach(n=>document.getElementById('n'+n).classList.add('path'));
+ document.getElementById('steps').innerHTML=r.visited.map(n=>'<span class="step">'+n+'</span>').join('');
+ document.getElementById('searchResult').textContent=type+' explored order: '+r.visited.join(' → ')+'\nRoute found: '+(r.path.join(' → ')||'No route')+'\nPath length: '+(r.cost===null?'N/A':r.cost+' edge(s)')+'\nNodes explored: '+r.visited.length;
+}
+function runSearch(){let type=document.getElementById('algorithm').value,s=document.getElementById('start').value,g=document.getElementById('goal').value;let r=search(type,s,g);showResult(type,s,g,r);}
+function compareSearch(){let s=document.getElementById('start').value,g=document.getElementById('goal').value;let lines=[];for(let t of ['BFS','DFS','ASTAR']){let r=search(t,s,g);lines.push(t+': explored '+r.visited.length+' nodes ('+r.visited.join(', ')+'); route '+(r.path.join(' → ')||'not found')+'; path length '+(r.cost??'N/A'));}document.getElementById('comparison').textContent='Start: '+s+' | Goal: '+g+'\n\n'+lines.join('\n\n');}
+runInference();
+</script>
+</body>
+</html>
